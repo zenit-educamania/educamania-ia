@@ -1,16 +1,16 @@
-"""Build the brand images from the logo. Run once per logo change:
+"""Build the brand images from brand/assets/logo.svg. Run once per logo change:
 
-    python brand/scripts/make-assets.py path/to/logo.png
-
-The logo sits on a light background; only the emblem above the wordmark is used.
+    pip install pillow resvg_py
+    python brand/scripts/make-assets.py
 """
 
 import colorsys
+import io
 import math
 import random
-import sys
 from pathlib import Path
 
+import resvg_py
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -18,42 +18,10 @@ OUT = ROOT / "brand" / "assets"
 SIZE = 1024
 
 
-def emblem(path):
-    """The emblem alone, its light background turned into transparency."""
-    image = Image.open(path).convert("RGB")
-    width, height = image.size
-    pixels = image.load()
-    # Colored pixels belong to the emblem; the wordmark is black or white.
-    colored = [
-        (x, y)
-        for y in range(height)
-        for x in range(width)
-        if max(pixels[x, y]) - min(pixels[x, y]) > 45
-    ]
-    left, right = min(x for x, _ in colored), max(x for x, _ in colored)
-    top, bottom = min(y for _, y in colored), max(y for _, y in colored)
-    crop = image.crop((left, top, right + 1, bottom + 1))
-    scale = SIZE * 0.72 / max(crop.size)
-    crop = crop.resize((round(crop.width * scale), round(crop.height * scale)), Image.LANCZOS)
-    alpha = Image.new("L", crop.size)
-    # Smoothstep keeps the edge clean and drops JPEG noise in the background.
-    alpha.putdata(
-        [
-            round(255 * (lambda t: t * t * (3 - 2 * t))(min(1, max(0, (max(p) - min(p) - 12) / 26))))
-            for p in crop.getdata()
-        ]
-    )
-    flat = Image.new("RGB", crop.size)
-    draw = ImageDraw.Draw(flat)
-    top_color, bottom_color = (157, 99, 168), (46, 163, 218)
-    for y in range(crop.height):
-        t = y / max(1, crop.height - 1)
-        draw.line(
-            [(0, y), (crop.width, y)],
-            fill=tuple(round(a + (b - a) * t) for a, b in zip(top_color, bottom_color)),
-        )
-    flat.putalpha(alpha)
-    return flat
+def emblem(width):
+    svg = (OUT / "logo.svg").read_text(encoding="utf-8")
+    png = resvg_py.svg_to_bytes(svg_string=svg, width=width)
+    return Image.open(io.BytesIO(bytes(png))).convert("RGBA")
 
 
 def icon(mark):
@@ -96,8 +64,8 @@ def avatar(name):
 
 
 def main():
-    mark = emblem(sys.argv[1])
-    tile = icon(mark)
+    emblem(2048).save(OUT / "logo.png", optimize=True)
+    tile = icon(emblem(round(SIZE * 0.78)))
     (OUT / "avatars").mkdir(parents=True, exist_ok=True)
     tile.save(OUT / "icon-source.png", optimize=True)
     tile.resize((512, 512), Image.LANCZOS).save(OUT / "app-icon.png", optimize=True)

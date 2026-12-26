@@ -15,8 +15,11 @@ El `identifier` decide la carpeta de datos. **No lo cambies después de la prime
 
 ## Cambiar el logo
 
+El símbolo está en `brand/assets/logo.svg` y en `logo.png` (2048 px, fondo transparente). Es un redibujado a partir de una imagen; si aparece el original vectorial, sustituye el SVG y regenera:
+
 ```
-python brand/scripts/make-assets.py logo.png     # necesita Pillow
+pip install pillow resvg_py
+python brand/scripts/make-assets.py
 pnpm tauri icon brand/assets/icon-source.png -o carpeta-temporal
 ```
 

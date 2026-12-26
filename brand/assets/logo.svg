@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1602 1300">
+  <title>Educamania</title>
+  <defs>
+    <linearGradient id="brain" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="17" y2="1071"><stop offset="0.06" stop-color="#986bab"/><stop offset="0.28" stop-color="#897eb8"/><stop offset="0.5" stop-color="#798dc6"/><stop offset="0.72" stop-color="#619bd4"/><stop offset="0.94" stop-color="#40a6de"/></linearGradient>
+    <linearGradient id="circuit-left" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="548" y2="982"><stop offset="0.06" stop-color="#986bab"/><stop offset="0.28" stop-color="#897eb8"/><stop offset="0.5" stop-color="#798dc6"/><stop offset="0.72" stop-color="#619bd4"/><stop offset="0.94" stop-color="#40a6de"/></linearGradient>
+    <linearGradient id="circuit-right" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="520" y2="963"><stop offset="0.06" stop-color="#986bab"/><stop offset="0.28" stop-color="#897eb8"/><stop offset="0.5" stop-color="#798dc6"/><stop offset="0.72" stop-color="#619bd4"/><stop offset="0.94" stop-color="#40a6de"/></linearGradient>
+    <linearGradient id="pages" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="766" y2="1142"><stop offset="0.06" stop-color="#986bab"/><stop offset="0.28" stop-color="#897eb8"/><stop offset="0.5" stop-color="#798dc6"/><stop offset="0.72" stop-color="#619bd4"/><stop offset="0.94" stop-color="#40a6de"/></linearGradient>
+    <linearGradient id="cover" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="895" y2="1282"><stop offset="0.06" stop-color="#986bab"/><stop offset="0.28" stop-color="#897eb8"/><stop offset="0.5" stop-color="#798dc6"/><stop offset="0.72" stop-color="#619bd4"/><stop offset="0.94" stop-color="#40a6de"/></linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#brain)" stroke-width="31" stroke-linejoin="round">
+    <path d="M761 1040V125C748 68 700 33 643 33C583 33 530 66 500 118C407 112 330 172 330 270C262 292 228 350 228 408C228 435 234 458 245 478C210 512 193 548 193 585C193 660 250 723 330 723H350" stroke-width="33" stroke-linejoin="miter"/>
+    <path d="M843 1040V125C856 68 904 33 961 33C1021 33 1072 66 1105 118C1198 112 1273 172 1273 270C1340 292 1372 350 1372 408C1372 435 1366 458 1355 478C1385 512 1399 548 1399 583C1399 660 1345 723 1262 723H1249" stroke-width="33" stroke-linejoin="miter"/>
+    <path d="M744.5 1036H777.5V1072ZM859.5 1036H826.5V1072Z" fill="url(#brain)" stroke="none"/>
+    <path d="M619 194V222L669 273H720L761 312"/>
+    <path d="M514 293H548L648 392V490L604 535"/>
+    <path d="M400 412H490L610 530V545L676 613H722L761 650"/>
+    <path d="M1046 240L947 336V394L843 484"/>
+    <path d="M1127 406L1017 516V608L941 685H893L843 738"/>
+    <path d="M1022 506L988 471" stroke-linecap="round"/>
+    <circle cx="617" cy="166" r="29.5" stroke-width="27"/>
+    <circle cx="486" cy="291" r="29.5" stroke-width="27"/>
+    <circle cx="372" cy="411" r="29.5" stroke-width="27"/>
+    <circle cx="378" cy="723" r="29.5" stroke-width="27"/>
+    <circle cx="1066" cy="219" r="29.5" stroke-width="27"/>
+    <circle cx="1147" cy="386" r="29.5" stroke-width="27"/>
+    <circle cx="1221" cy="723" r="29.5" stroke-width="27"/>
+  </g>
+  <g fill="none" stroke="url(#circuit-left)" stroke-width="31" stroke-linejoin="round">
+    <path d="M389 593H508L594 680V766"/>
+    <path d="M624 803L640 805L681 845V950"/>
+    <path d="M665.5 945H696.5V982L665.5 953Z" fill="url(#circuit-left)" stroke="none"/>
+    <circle cx="361" cy="591" r="29.5" stroke-width="27"/>
+    <circle cx="597" cy="794" r="29.5" stroke-width="27"/>
+  </g>
+  <g fill="none" stroke="url(#circuit-right)" stroke-width="31" stroke-linejoin="round">
+    <path d="M1224 563H1135Q1107 563 1107 592V655L946 818V935"/>
+    <path d="M930.5 930H961.5V936L930.5 963Z" fill="url(#circuit-right)" stroke="none"/>
+    <circle cx="1252" cy="563" r="29.5" stroke-width="27"/>
+  </g>
+  <path d="M118 766C384 790 627 913 767 1142C586 997 370 924 118 932ZM1484 766C1218 790 975 913 835 1142C1016 997 1232 924 1484 932Z" fill="url(#pages)"/>
+  <path d="M27 895L83 901L85 974C350 945 604 1036 768 1190C778 1208 786 1218 801 1218C816 1218 824 1208 834 1190C998 1036 1252 945 1519 974L1520 901L1576 895V1051C1270 1006 1029 1084 880 1236C860 1264 838 1282 801 1282C764 1282 742 1264 722 1230C573 1084 330 1006 27 1051Z" fill="url(#cover)"/>
+</svg>

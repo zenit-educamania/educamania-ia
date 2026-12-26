@@ -1,5 +1,7 @@
 # Sincronización con Rebost
 
+> El aviso semanal está desactivado desde el 2026-12-26. Se reactiva con `gh workflow enable brand-upstream-notice.yml`.
+
 Cada lunes, un aviso automático abre una incidencia si Rebost ha publicado una versión que no tenemos. No fusiona nada. Solo funciona con el flujo `Upstream notice` en la rama principal y con Actions e Issues activados en el fork; GitHub suele traerlos desactivados.
 
 ## Traer una versión
