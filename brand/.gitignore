@@ -1,5 +1,6 @@
 # Branded copies written by scripts/apply.mjs
 /out/
+/dist/
 /out-e2e/
 node_modules/
 test-results/

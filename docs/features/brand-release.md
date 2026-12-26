@@ -1,12 +1,23 @@
 # Publicación
 
-Todavía no se ha publicado ninguna versión. Falta lo siguiente:
+Todavía no se ha publicado ninguna versión para usuarios.
 
-1. Crear el fork público en GitHub y comprobar que coincide con `repository` en `brand/brand.json`.
-2. Crear la clave del actualizador con `pnpm tauri signer generate`, en un equipo de confianza. La pública va en `updaterPubkey`; la privada y su contraseña, en dos copias seguras fuera del repositorio. **Si se pierde, las aplicaciones instaladas no podrán actualizarse.**
-3. Contratar la firma de código de Windows. Sin ella, Windows avisa de «editor desconocido».
-4. Adaptar `release-windows.yml` para que aplique la marca con `--release` antes de compilar. Hoy compilaría Rebost sin marca.
-5. Desactivar en GitHub los flujos `Linux stores` y `Flatpak`: publican los paquetes de Rebost.
+## Instalador de prueba
+
+Es para nosotros: no está firmado y no se actualiza solo.
+
+- **En GitHub:** pestaña *Actions* → *Educamania Windows* → *Run workflow*. Al terminar, el instalador está en el apartado *Artifacts* de esa ejecución, durante 30 días. Hace falta iniciar sesión en GitHub.
+- **En tu ordenador:** `powershell -ExecutionPolicy Bypass -File brand/scripts/build-windows.ps1`. Queda en `brand/dist/`.
+
+`smoke-windows.ps1` lo instala, comprueba que se abre y que lleva las librerías de Visual C++, y lo desinstala. Se niega a ejecutarse si ya hay una copia instalada.
+
+El flujo `Release Windows` es el de Rebost: compila sin nuestra marca. No lo uses.
+
+## Qué falta para publicar a usuarios
+
+1. Crear la clave del actualizador con `pnpm tauri signer generate`, en un equipo de confianza. La pública va en `updaterPubkey`; la privada y su contraseña, en dos copias seguras fuera del repositorio. **Si se pierde, las aplicaciones instaladas no podrán actualizarse.**
+2. Contratar la firma de código de Windows. Sin ella, Windows avisa de «editor desconocido».
+3. Ampliar el flujo para que firme, genere `latest.json` y publique la versión.
 
 ## Etiquetas
 

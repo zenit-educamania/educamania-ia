@@ -30,11 +30,10 @@ Copia de la carpeta temporal a `brand/assets/icons/` los ficheros que ya hay all
 Requisitos: los de [development.md](../development.md), con CMake y Rust en el `PATH`.
 
 ```
-node brand/scripts/apply.mjs
-cd brand/out
-pnpm install --frozen-lockfile
-pnpm tauri build --bundles nsis
+powershell -ExecutionPolicy Bypass -File brand/scripts/build-windows.ps1
 ```
+
+Aplica la marca, compila y deja el instalador en `brand/dist/`. Detalles en [Publicación](brand-release.md).
 
 ## Qué comprueba
 
