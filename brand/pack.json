@@ -1,0 +1,10 @@
+{
+  "id": "teaching",
+  "recipes": [
+    { "id": "learning-situation", "needsShelf": false },
+    { "id": "quiz-from-document", "needsShelf": true },
+    { "id": "rubric", "needsShelf": false },
+    { "id": "adapt-text", "needsShelf": false },
+    { "id": "worksheet", "needsShelf": true }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "about": { "basedOn": "Basat en Rebost, © 2026 Frontierz, llicència MIT." },
+  "whatsNew": {
+    "releases": {
+      "v1_0": {
+        "teaching": {
+          "lead": "Receptes per a docents.",
+          "body": "Dissenya una situació d'aprenentatge, redacta una rúbrica o adapta un text. Afegeix-les des de Receptes."
+        }
+      }
+    }
+  },
+  "recipes": {
+    "packs": {
+      "teaching": {
+        "name": "Docents",
+        "description": "Dissenya situacions d'aprenentatge, prepara rúbriques i qüestionaris i adapta textos. No hi incloguis dades personals de l'alumnat."
+      }
+    }
+  },
+  "defaults": {
+    "recipes": {
+      "learning-situation": {
+        "name": "Situació d'aprenentatge",
+        "prompt": "Dissenya una situació d'aprenentatge sobre «tema» per a «etapa i curs», de «nombre de sessions» sessions. Inclou el context i el repte, el producte final, la seqüència d'activitats amb temps, agrupaments, recursos, mesures d'atenció a la diversitat i com s'observarà l'aprenentatge. Assenyala quines referències curriculars he de comprovar i no inventis cap codi oficial."
+      },
+      "quiz-from-document": {
+        "name": "Qüestionari a partir d'un document",
+        "prompt": "Redacta «nombre» preguntes per a «etapa i curs» fent servir només «@ nom del document»: la meitat tipus test amb quatre opcions i la meitat de resposta curta, de menys a més dificultat. Posa el solucionari al final i indica on apareix cada resposta al document."
+      },
+      "rubric": {
+        "name": "Rúbrica",
+        "prompt": "Crea una rúbrica per a «tasca» a «etapa i curs». Fes servir una taula amb quatre nivells i entre quatre i sis criteris. Descriu evidències observables a cada cel·la, sense paraules vagues com bé o suficient. Acaba amb una versió breu que l'alumnat pugui entendre."
+      },
+      "adapt-text": {
+        "name": "Adaptar un text",
+        "prompt": "Adapta el text següent per a «nivell de lectura o necessitat». Fes servir frases curtes i paraules habituals, conserva totes les idees i les dades, i explica els termes tècnics necessaris. Després afegeix cinc preguntes de comprensió.\n\n«enganxa el text aquí, sense dades personals»"
+      },
+      "worksheet": {
+        "name": "Fitxa per nivells",
+        "prompt": "A partir de «@ nom del document», prepara una fitxa per a «etapa i curs» amb tres nivells: reforç, bàsic i ampliació. Escriu quatre activitats per nivell amb instruccions clares i posa les solucions en un apartat diferent al final."
+      }
+    }
+  }
+}

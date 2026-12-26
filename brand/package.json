@@ -1,0 +1,15 @@
+{
+  "name": "educamania-ia-brand",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "apply": "node scripts/apply.mjs",
+    "sync": "node scripts/sync-upstream.mjs",
+    "test": "node --test \"scripts/*.test.mjs\"",
+    "e2e:build": "node e2e/build.mjs",
+    "e2e": "playwright test --config e2e/playwright.config.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
+  }
+}
