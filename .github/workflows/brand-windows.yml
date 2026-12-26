@@ -14,6 +14,13 @@ jobs:
     if: github.repository != 'Frontierz-AI/Rebost'
     runs-on: windows-latest
     timeout-minutes: 90
+    env:
+      # Testing does not need link-time optimization, the slowest step. A build
+      # for users must leave this out and use the profile in Cargo.toml.
+      CARGO_PROFILE_RELEASE_LTO: "off"
+      # Tesseract keeps its libraries here. Inside target/ rust-cache would
+      # delete them before saving, and later builds would not link.
+      TESSERACT_RS_CACHE_DIR: D:\tesseract-cache
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
@@ -35,6 +42,10 @@ jobs:
         with:
           workspaces: brand/out/src-tauri -> ../../../src-tauri/target
           prefix-key: brand-windows
+          cache-directories: D:\tesseract-cache
+          # whisper.cpp is a crate of the workspace, slow and rarely changed.
+          cache-workspace-crates: true
+          cache-on-failure: true
       - name: Build the installer
         run: ./brand/scripts/build-windows.ps1
       - name: Install, open and uninstall it
