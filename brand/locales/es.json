@@ -1,0 +1,45 @@
+{
+  "about": { "basedOn": "Basado en Rebost, © 2026 Frontierz, licencia MIT." },
+  "whatsNew": {
+    "releases": {
+      "v1_0": {
+        "teaching": {
+          "lead": "Recetas para docentes.",
+          "body": "Diseña una situación de aprendizaje, redacta una rúbrica o adapta un texto. Añádelas desde Recetas."
+        }
+      }
+    }
+  },
+  "recipes": {
+    "packs": {
+      "teaching": {
+        "name": "Docentes",
+        "description": "Diseña situaciones de aprendizaje, prepara rúbricas y cuestionarios y adapta textos. No incluyas datos personales del alumnado."
+      }
+    }
+  },
+  "defaults": {
+    "recipes": {
+      "learning-situation": {
+        "name": "Situación de aprendizaje",
+        "prompt": "Diseña una situación de aprendizaje sobre «tema» para «etapa y curso», de «número de sesiones» sesiones. Incluye el contexto y el reto, el producto final, la secuencia de actividades con tiempos, agrupamientos, recursos, medidas de atención a la diversidad y cómo se observará el aprendizaje. Señala qué referencias curriculares debo comprobar y no inventes ningún código oficial."
+      },
+      "quiz-from-document": {
+        "name": "Cuestionario a partir de un documento",
+        "prompt": "Redacta «número» preguntas para «etapa y curso» usando solo «@ nombre del documento»: la mitad tipo test con cuatro opciones y la mitad de respuesta corta, de menor a mayor dificultad. Pon el solucionario al final e indica dónde aparece cada respuesta en el documento."
+      },
+      "rubric": {
+        "name": "Rúbrica",
+        "prompt": "Crea una rúbrica para «tarea» en «etapa y curso». Usa una tabla con cuatro niveles y entre cuatro y seis criterios. Describe evidencias observables en cada celda, sin palabras vagas como bien o suficiente. Termina con una versión breve que el alumnado pueda entender."
+      },
+      "adapt-text": {
+        "name": "Adaptar un texto",
+        "prompt": "Adapta el texto siguiente para «nivel de lectura o necesidad». Usa frases cortas y palabras habituales, conserva todas las ideas y los datos, y explica los términos técnicos necesarios. Después añade cinco preguntas de comprensión.\n\n«pega el texto aquí, sin datos personales»"
+      },
+      "worksheet": {
+        "name": "Ficha por niveles",
+        "prompt": "A partir de «@ nombre del documento», prepara una ficha para «etapa y curso» con tres niveles: refuerzo, básico y ampliación. Escribe cuatro actividades por nivel con instrucciones claras y pon las soluciones en un apartado distinto al final."
+      }
+    }
+  }
+}

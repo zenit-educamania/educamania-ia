@@ -1,0 +1,33 @@
+# Opens an issue when upstream Rebost publishes a release we have not merged.
+# It never merges or pushes: a person runs brand/scripts/sync-upstream.mjs.
+name: Upstream notice
+
+on:
+  schedule:
+    - cron: "17 7 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  notice:
+    if: github.repository != 'Frontierz-AI/Rebost'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - name: Open an issue for a new release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          git remote add upstream https://github.com/Frontierz-AI/Rebost.git
+          tag="$(node brand/scripts/sync-upstream.mjs --check)"
+          [ -n "$tag" ] || exit 0
+          title="Upstream release $tag"
+          open="$(gh issue list --state all --limit 200 --json title --jq '.[].title')"
+          if grep -Fxq "$title" <<< "$open"; then exit 0; fi
+          gh issue create --title "$title" --body "Run \`node brand/scripts/sync-upstream.mjs $tag\` and follow docs/features/upstream-sync.md. Notes: https://github.com/Frontierz-AI/Rebost/releases/tag/$tag"

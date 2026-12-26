@@ -1,0 +1,42 @@
+{
+  "name": "Educamania IA",
+  "company": "Educamania",
+  "slug": "educamania-ia",
+  "fileName": "Educamania-IA",
+  "userAgent": "EducamaniaIA",
+  "identifier": "io.github.zenit-educamania.educamania-ia",
+  "repository": "https://github.com/zenit-educamania/educamania-ia",
+  "version": "1.0.0",
+  "updaterPubkey": null,
+  "colors": {
+    "theme": {
+      "navy-50": "#eef6fc",
+      "navy-100": "#dfeefa",
+      "navy-200": "#bcdcf3",
+      "navy-300": "#8dc4ea",
+      "navy-400": "#5fb4e4",
+      "navy-500": "#46a9dc",
+      "navy-600": "#2f93c8",
+      "navy-700": "#7a4a8c",
+      "navy-800": "#2d2352",
+      "navy-900": "#2d2352",
+      "navy-950": "#2d2352",
+      "mint": "#46a9dc",
+      "mint-hover": "#2f93c8",
+      "mint-light": "#dfeefa",
+      "mint-soft": "#bcdcf3",
+      "mint-secondary": "#d9bfe2",
+      "ready": "#d9bfe2",
+      "ready-ink": "#6b3f7c"
+    },
+    "dark": {
+      "paper": "#15122a",
+      "paper-soft": "#1b1735",
+      "paper-line": "#3b3363",
+      "surface": "#251f45",
+      "ink": "#f8f8f8",
+      "ink-soft": "#cdc8de",
+      "ink-faint": "#9c95b8"
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "about": { "basedOn": "Based on Rebost, © 2026 Frontierz, MIT license." },
+  "whatsNew": {
+    "releases": {
+      "v1_0": {
+        "teaching": {
+          "lead": "Recipes for teachers.",
+          "body": "Plan a learning situation, write a rubric or adapt a text. Add them from Recipes."
+        }
+      }
+    }
+  },
+  "recipes": {
+    "packs": {
+      "teaching": {
+        "name": "Teachers",
+        "description": "Plan learning situations, prepare rubrics and quizzes, and adapt texts. Leave out students' personal data."
+      }
+    }
+  },
+  "defaults": {
+    "recipes": {
+      "learning-situation": {
+        "name": "Learning situation",
+        "prompt": "Design a learning situation about «topic» for «stage and year», lasting «number of sessions» sessions. Include the context and challenge, the final product, the sequence of activities with timings, groupings, resources, support for different needs and how learning will be observed. Mark which curriculum references I must check, and never invent an official code."
+      },
+      "quiz-from-document": {
+        "name": "Quiz from a document",
+        "prompt": "Write «number» questions for «stage and year» using only «@ document name»: half multiple choice with four options and half short answer, from easier to harder. Put the answer key at the end, with where each answer appears in the document."
+      },
+      "rubric": {
+        "name": "Rubric",
+        "prompt": "Create a rubric for «task» in «stage and year». Use a table with four levels and between four and six criteria. Describe observable evidence in each cell, without vague words such as good or enough. Finish with a short version students can understand."
+      },
+      "adapt-text": {
+        "name": "Adapt a text",
+        "prompt": "Adapt the text below for «reading level or need». Use short sentences and common words, keep every idea and fact, and explain the necessary technical terms. Then add five comprehension questions.\n\n«paste the text here, without personal data»"
+      },
+      "worksheet": {
+        "name": "Worksheet with levels",
+        "prompt": "Using «@ document name», prepare a worksheet for «stage and year» with three levels: reinforcement, core and extension. Write four activities per level with clear instructions, and put the solutions on a separate section at the end."
+      }
+    }
+  }
+}
