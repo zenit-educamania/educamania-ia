@@ -31,8 +31,12 @@ export class App {
     });
     this.browser = await this.connect();
     this.page = await this.window((url) => !url.includes("about"));
-    await this.page.waitForFunction(() => document.documentElement.lang !== "");
-    const locale = await this.page.evaluate(() => document.documentElement.lang);
+    // The page starts in English and changes language once the settings load.
+    await this.page.waitForFunction(() => "__TAURI_INTERNALS__" in window);
+    const locale: string = await this.page.evaluate(
+      async () => (await (window as any).__TAURI_INTERNALS__.invoke("settings_get")).resolvedLocale,
+    );
+    await this.page.waitForFunction((expected) => document.documentElement.lang === expected, locale);
     this.catalog = JSON.parse(readFileSync(path.join(ROOT, "brand/out-e2e/locales", `${locale}.json`), "utf8"));
   }
 
